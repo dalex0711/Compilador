@@ -1,0 +1,51 @@
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de prueba temporales
+*.tmp
+*.bak
+*.log
+
+# Archivos compilados
+*.pyc
+*.pyo
+*.pyd
+
+# Distribución / empaquetado
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Archivos de configuración local
+.env
+.env.local
+
+# Archivos de prueba personalizados (opcional)
+test_*.txt
+ejemplo_*.txt
