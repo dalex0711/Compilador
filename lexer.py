@@ -20,7 +20,7 @@ def lexer(code):
             continue
         elif kind == "MISMATCH":
             raise SyntaxError(
-                f"Error léxico línea {line_num}, col {column}: símbolo inválido '{value}'"
+                f"Error léxico línea {line_num}, col {column}: ¡Eche cuadro! Ese símbolo '{value}' no aguanta, está mal escrito."
             )
         else:
             tokens.append(Token(kind, value, line_num, column))

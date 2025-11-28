@@ -16,11 +16,11 @@ class Parser:
     def expect(self, token_type):
         """Verifica que el token actual sea del tipo esperado"""
         if self.current_token is None:
-            raise SyntaxError(f"Se esperaba {token_type} pero se llegó al final")
+            raise SyntaxError(f"¡No joda! Se esperaba {token_type} pero se acabó el cuento.")
         if self.current_token.type != token_type:
             raise SyntaxError(
-                f"Línea {self.current_token.line}: Se esperaba {token_type}, "
-                f"pero se encontró {self.current_token.type}({self.current_token.value})"
+                f"Mira ve, en la línea {self.current_token.line}: yo esperaba {token_type}, "
+                f"pero me saliste con {self.current_token.type}({self.current_token.value}). ¡Ponte las pilas!"
             )
         value = self.current_token.value
         self.advance()
@@ -29,11 +29,11 @@ class Parser:
     def expect_any(self, *token_types):
         """Verifica que el token actual sea uno de los tipos esperados"""
         if self.current_token is None:
-            raise SyntaxError(f"Se esperaba uno de {token_types} pero se llegó al final")
+            raise SyntaxError(f"¡Ajá! Se esperaba uno de {token_types} pero nada, se acabó la vaina.")
         if self.current_token.type not in token_types:
             raise SyntaxError(
-                f"Línea {self.current_token.line}: Se esperaba uno de {token_types}, "
-                f"pero se encontró {self.current_token.type}({self.current_token.value})"
+                f"Eche, en la línea {self.current_token.line}: esperaba uno de {token_types}, "
+                f"y mira lo que encontré: {self.current_token.type}({self.current_token.value}). ¡Qué desorden!"
             )
         value = self.current_token.value
         self.advance()
@@ -65,11 +65,44 @@ class Parser:
         elif self.current_token.type == "MENSAJE":
             return self.message_statement()
 
+        # Si (condicional)
+        elif self.current_token.type == "SI":
+            return self.if_statement()
+
         else:
             raise SyntaxError(
-                f"Línea {self.current_token.line}: Sentencia no reconocida "
-                f"que inicia con {self.current_token.type}"
+                f"Línea {self.current_token.line}: Esa sentencia no cuadra, empieza con {self.current_token.type}. "
+                f"¡Estás inventando vainas raras!"
             )
+
+    def if_statement(self):
+        """Si (condicion) { bloque } Sino { bloque }"""
+        self.expect("SI")
+        self.expect("LPAREN")
+        condition = self.boolean_expression()
+        self.expect("RPAREN")
+        
+        self.expect("LBRACE")
+        then_block = self.block()
+        self.expect("RBRACE")
+        
+        else_block = None
+        if self.current_token and self.current_token.type == "SINO":
+            self.advance()
+            self.expect("LBRACE")
+            else_block = self.block()
+            self.expect("RBRACE")
+            
+        return ("IF", condition, then_block, else_block)
+
+    def block(self):
+        """Lista de sentencias dentro de {}"""
+        statements = []
+        while self.current_token and self.current_token.type != "RBRACE":
+            stmt = self.statement()
+            if stmt:
+                statements.append(stmt)
+        return statements
 
     def declaration(self):
         """nombre Tipo;"""
@@ -92,10 +125,10 @@ class Parser:
         self.expect("DOT")
         method = self.expect_any("IDENT", "TYPE")  # Acepta IDENT o TYPE
         self.expect("LPAREN")
-        message = self.expect("STRING_LITERAL")
+        content = self.expression()
         self.expect("RPAREN")
         self.expect("SEMICOLON")
-        return ("MESSAGE", message)
+        return ("MESSAGE", content)
 
     def expression(self):
         """Expresión aritmética o valor"""
@@ -103,7 +136,19 @@ class Parser:
         if self.current_token and self.current_token.type == "CAPTURA":
             return self.capture_expression()
         
-        return self.additive_expression()
+        return self.boolean_expression()
+
+    def boolean_expression(self):
+        """Expresión booleana o aritmética"""
+        left = self.additive_expression()
+        
+        if self.current_token and self.current_token.type in ("EQ", "NEQ", "LT", "GT", "LE", "GE"):
+            op = self.current_token.type
+            self.advance()
+            right = self.additive_expression()
+            return ("COMPARE", op, left, right)
+            
+        return left
 
     def capture_expression(self):
         """Captura.Tipo()"""
@@ -141,7 +186,7 @@ class Parser:
     def primary_expression(self):
         """Valores básicos: números, strings, variables, paréntesis"""
         if self.current_token is None:
-            raise SyntaxError("Expresión incompleta")
+            raise SyntaxError("¡Hey! Esa expresión está incompleta. ¡Te faltó el centavo pal peso!")
 
         # Paréntesis
         if self.current_token.type == "LPAREN":
@@ -174,5 +219,5 @@ class Parser:
 
         raise SyntaxError(
             f"Línea {self.current_token.line}: Token inesperado "
-            f"{self.current_token.type}({self.current_token.value})"
+            f"{self.current_token.type}({self.current_token.value}). ¡Qué es esa vaina!"
         )

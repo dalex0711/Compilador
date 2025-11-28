@@ -8,15 +8,25 @@ TOKEN_SPEC = [
     ("REAL_LITERAL",   r"\d+[.,]\d+"),               # 3.1416 o 3,1416 (debe ir antes que ENTERO)
     ("ENTERO_LITERAL", r"\d+"),                      # 25
     ("STRING_LITERAL", r"\".*?\""),                  # "hola"
+    ("SI",             r"\bSi\b"),                   # Si (condicional)
+    ("SINO",           r"\bSino\b"),                 # Sino (else)
     ("CAPTURA",        r"Captura"),                  # Captura (antes que IDENT)
     ("MENSAJE",        r"Mensaje"),                  # Mensaje (antes que IDENT)
     ("TYPE",           r"\b(Texto|Entero|Real)\b"),  # Tipos (antes que IDENT, con \b)
     ("IDENT",          r"[A-Za-z_][A-Za-z0-9_]*"),   # nombre, num1, suma
     ("DOT",            r"\."),                       # .
+    ("EQ",             r"=="),                       # ==
+    ("NEQ",            r"!="),                       # !=
+    ("LE",             r"<="),                       # <=
+    ("GE",             r">="),                       # >=
     ("EQUALS",         r"="),                        # =
+    ("LT",             r"<"),                        # <
+    ("GT",             r">"),                        # >
     ("SEMICOLON",      r";"),                        # ;
     ("LPAREN",         r"\("),                       # (
     ("RPAREN",         r"\)"),                       # )
+    ("LBRACE",         r"\{"),                       # {
+    ("RBRACE",         r"\}"),                       # }
     ("PLUS",           r"\+"),                       # +
     ("MINUS",          r"-"),                        # -
     ("MULT",           r"\*"),                       # *
